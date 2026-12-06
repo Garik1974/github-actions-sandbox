@@ -1,0 +1,52 @@
+{
+  "schema": "synthetic.cgi-photo-profile/v1",
+  "binary": "/usr/bin/php-cgi8.3",
+  "php_version": "8.3.6",
+  "sapi": "cgi-fcgi",
+  "no_ini": true,
+  "image": {
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261129.29.1",
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64"
+  },
+  "extension_dir": "/usr/lib/php/20230831",
+  "baseline_extensions": [
+    "pdo",
+    "mysqlnd",
+    "pdo_mysql",
+    "mbstring",
+    "ctype",
+    "fileinfo",
+    "iconv"
+  ],
+  "existing_gd_module": "/usr/lib/php/20230831/gd.so",
+  "ini": {
+    "display_errors": "0",
+    "log_errors": "1",
+    "error_log": "__OWNED_ROOT__/probe.log",
+    "allow_url_fopen": "0",
+    "allow_url_include": "0",
+    "sendmail_path": "/bin/false",
+    "disable_functions": "mail,mb_send_mail,fsockopen,pfsockopen,stream_socket_client,stream_socket_server,stream_socket_accept,socket_create,socket_create_listen,socket_connect,socket_send,socket_sendto,socket_sendmsg,curl_exec,curl_multi_exec,exec,passthru,shell_exec,system,popen,proc_open,pcntl_exec,dl",
+    "open_basedir": "__OWNED_ROOT__",
+    "sys_temp_dir": "__OWNED_ROOT__/t",
+    "upload_tmp_dir": "__OWNED_ROOT__/u"
+  },
+  "cgi_force_redirect": "0",
+  "cgi_timeout_seconds": 22,
+  "outer_timeout_seconds": 55,
+  "minimum_upload_bytes": 99,
+  "minimum_post_bytes": 263,
+  "webp_quality": 82,
+  "installs_allowed": false,
+  "downloads_allowed": false,
+  "retry_count": 0,
+  "network_namespace_required": true,
+  "existing_components_only": true,
+  "fixture": {
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKklEQVR42mPwzJxIU8QwasGoBaMWjFowasGoBaMWjFowasGoBaMWDBULAHcXDEy5fEoJAAAAAElFTkSuQmCC",
+    "bytes": 99,
+    "sha256": "9759a7561b89b9c64c10c419338887baaad02e3742ca14b4ee2427c6b7d4638f"
+  }
+}

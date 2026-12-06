@@ -1,0 +1,25 @@
+name: Isolated installed CGI image capabilities
+
+on:
+  push:
+    branches: [main]
+    paths: ['requests/cgi-capability-20261206-001.json']
+
+permissions:
+  contents: read
+
+jobs:
+  capability:
+    name: One installed CGI synthetic image capability check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out the exact reviewed request revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify installed environment and perform one isolated CGI check
+        env:
+          CAPABILITY_EVENT_BEFORE: ${{ github.event.before }}
+        run: /usr/bin/python3 -I -B synthetic/cgi-capability-20261206-001/dispatch.py
