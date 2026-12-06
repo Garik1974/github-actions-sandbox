@@ -1,0 +1,11 @@
+{
+  "schema": "synthetic.cgi-photo-capability-request/v1",
+  "preparation_commit": "64d1db747be08c4cfaed66b2b669e37ece5881c3",
+  "maximum_attempts": 1,
+  "automatic_retries": 0,
+  "inputs": {
+    "dispatch.py": "630815fe9f2ba5e1a02788732bc73192da5d3bf1970a95030dad03dc453b2f0c",
+    "photo-capabilities.php": "372c8e0c2a806c241e20ee13c240bc454799b322559f6e4a4dc0b340ae7f3272",
+    "CGI-PROFILE.json": "b2bc7681d4a80f5de4cd130792f13ddb331c849c06a248b2abc34ba11066e7a7"
+  }
+}
