@@ -1,0 +1,33 @@
+name: Sandbox smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sandbox-smoke.yml
+
+permissions: {}
+
+jobs:
+  smoke:
+    name: Smoke ${{ matrix.slot }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        slot: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    steps:
+      - name: Verify synthetic fixture and measure overlap
+        shell: bash
+        env:
+          SANDBOX_SMOKE_SLOT: ${{ matrix.slot }}
+        run: |
+          scratch="$(mktemp -d)"
+          cd "$scratch"
+          printf 'sandbox slot %s\n' "$SANDBOX_SMOKE_SLOT" > fixture.txt
+          sha256sum fixture.txt > fixture.sha256
+          sha256sum --check fixture.sha256
+          sleep 45
